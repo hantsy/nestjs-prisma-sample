@@ -4,6 +4,17 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # All action updates arrive as a single minor/patch PR instead of one per
+    # action. Major action bumps stay as individual PRs.
+    groups:
+      github-actions:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
   - package-ecosystem: npm
     directory: "/"
     schedule:
@@ -13,3 +24,75 @@ updates:
     labels:
       - "dependencies"
       - "npm"
+
+    # Grouping rules below match minor/patch only, so every MAJOR bump still
+    # opens its own PR and gets reviewed on its own. Order matters: a dependency
+    # is claimed by the first group whose patterns match it, so the narrow,
+    # semantic groups are listed before the catch-all `types` group.
+    groups:
+      # The Nest platform. rxjs and reflect-metadata are bound by Nest's own
+      # peer ranges, so they move with it. Covers runtime packages plus the
+      # dev-only cli/schematics/testing.
+      nestjs:
+        applies-to: version-updates
+        patterns:
+          - "@nestjs/*"
+          - "rxjs"
+          - "reflect-metadata"
+        update-types:
+          - "minor"
+          - "patch"
+
+      # Prisma is version-locked across its own packages, and @prisma/adapter-pg
+      # is coupled to the pg driver it wraps, so they belong in one PR.
+      prisma:
+        applies-to: version-updates
+        patterns:
+          - "prisma"
+          - "@prisma/*"
+          - "pg"
+        update-types:
+          - "minor"
+          - "patch"
+
+      # Test runner and HTTP assertion stack.
+      testing:
+        applies-to: version-updates
+        patterns:
+          - "vitest"
+          - "@vitest/*"
+          - "supertest"
+          - "@types/supertest"
+        update-types:
+          - "minor"
+          - "patch"
+
+      # Compiler, bundler, linter and commit tooling.
+      tooling:
+        applies-to: version-updates
+        patterns:
+          - "typescript"
+          - "@rspack/*"
+          - "webpack-node-externals"
+          - "oxlint"
+          - "prettier"
+          - "husky"
+          - "rimraf"
+          - "tsx"
+          - "@commitlint/*"
+        update-types:
+          - "minor"
+          - "patch"
+
+      # Remaining @types packages (@types/node, @types/express, ...).
+      # `patterns` supports no `!` negation, so the types owned by a narrower
+      # group above are excluded explicitly.
+      types:
+        applies-to: version-updates
+        patterns:
+          - "@types/*"
+        exclude-patterns:
+          - "@types/supertest"
+        update-types:
+          - "minor"
+          - "patch"
