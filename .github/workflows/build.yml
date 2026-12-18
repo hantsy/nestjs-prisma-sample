@@ -34,6 +34,9 @@ jobs:
 
       - run: npm ci --ignore-scripts
       - run: npx prisma generate
+      # The rspack builder transpiles without type checking, so run tsc
+      # explicitly to keep the guarantee the previous tsc builder gave for free.
+      - run: npm run typecheck
       - run: npm run test:cov
 
       - name: Upload testing reports
