@@ -96,3 +96,22 @@ updates:
         update-types:
           - "minor"
           - "patch"
+
+    # ---- Majors blocked by peer ranges ------------------------------------
+    # Only suppresses MAJORS; minor/patch keep flowing. REMOVE the rule the
+    # moment its blocker is lifted -- a stale ignore silently hides a genuinely
+    # available upgrade.
+    ignore:
+      # @nestjs/swagger@12 peers typescript "^5.5.0 || ^6.0.0", so TS 7 is
+      # rejected by the peer graph. Re-check when @nestjs/swagger ships ^7.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+
+    # Deliberately NOT ignored: `prisma`. Its `latest` dist-tag currently points
+    # at 8.0.0-rc.45, a release candidate, and Dependabot skips prereleases -- no
+    # v8 PR was ever filed here, which is the evidence for leaving it alone. When
+    # 8.0.0 goes stable it is a genuine upgrade needing a migration review, so it
+    # should surface as a PR rather than be silently suppressed.
+    #
+    # Same reasoning for @prisma/client (latest 7.10.1, no newer major exists)
+    # and @nestjs/* majors, which are real upgrades.
