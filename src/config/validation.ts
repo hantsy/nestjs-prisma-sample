@@ -1,9 +1,9 @@
-import Joi from 'joi';
+import { z } from 'zod';
 
-export const validationSchema = Joi.object({
-  NODE_ENV: Joi.string()
-    .valid('development', 'production', 'test')
+export const validationSchema = z.object({
+  NODE_ENV: z
+    .enum(['development', 'production', 'test'])
     .default('development'),
-  PORT: Joi.number().default(3000),
-  DATABASE_URL: Joi.string().required(),
+  PORT: z.coerce.number().default(3000),
+  DATABASE_URL: z.url(),
 });

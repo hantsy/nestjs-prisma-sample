@@ -20,10 +20,13 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import type { Response } from 'express';
-import { CreateCommentDto } from './dto/create-comment.dto';
-import { CreatePostDto } from './dto/create-post.dto';
+import { createCommentSchema } from './dto/create-comment.dto';
+import type { CreateCommentDto } from './dto/create-comment.dto';
+import { createPostSchema } from './dto/create-post.dto';
+import type { CreatePostDto } from './dto/create-post.dto';
 import { PostService } from './post.service';
-import { UpdatePostDto } from './dto/update-post.dto';
+import { updatePostSchema } from './dto/update-post.dto';
+import type { UpdatePostDto } from './dto/update-post.dto';
 
 @ApiTags('posts')
 @Controller('posts')
@@ -63,7 +66,7 @@ export class PostController {
   @Post()
   @ApiCreatedResponse({ description: 'Post created.' })
   async createPost(
-    @Body() post: CreatePostDto,
+    @Body({ schema: createPostSchema }) post: CreatePostDto,
     @Res() res: Response,
   ): Promise<Response> {
     const created = await this.postService.save(post);
@@ -78,7 +81,7 @@ export class PostController {
   @ApiNotFoundResponse({ description: 'Post not found.' })
   async updatePost(
     @Param('id') id: string,
-    @Body() post: UpdatePostDto,
+    @Body({ schema: updatePostSchema }) post: UpdatePostDto,
     @Res() res: Response,
   ): Promise<Response> {
     await this.postService.update(id, post);
@@ -100,7 +103,7 @@ export class PostController {
   @ApiCreatedResponse({ description: 'Comment created.' })
   async createCommentForPost(
     @Param('id') id: string,
-    @Body() data: CreateCommentDto,
+    @Body({ schema: createCommentSchema }) data: CreateCommentDto,
     @Res() res: Response,
   ): Promise<Response> {
     const comment = await this.postService.createCommentFor(id, data);

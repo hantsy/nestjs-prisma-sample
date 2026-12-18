@@ -18,7 +18,7 @@
     "strictPropertyInitialization": false,
     "forceConsistentCasingInFileNames": true,
     "noFallthroughCasesInSwitch": true,
-    "types": ["node", "jest"],
+    "types": ["node", "vitest/globals"],
     "rootDir": "."
   },
   "include": ["src/**/*", "test/**/*", "prisma/generated/**/*"]
