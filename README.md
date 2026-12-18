@@ -1,6 +1,20 @@
 # NestJS Prisma Sample
 
-A NestJS REST API demonstrating CRUD operations with **NestJS 11**, **Prisma 6**, and **PostgreSQL**.
+> **This repository is archived.** Its code now lives as the `server-prisma/` variant inside
+> [hantsy/nestjs-rest-sample](https://github.com/hantsy/nestjs-rest-sample/tree/master/server-prisma),
+> alongside `server/` (MongoDB/Mongoose) and `client/` (Angular), sharing one CI, Dependabot
+> configuration and docker-compose stack.
+>
+> The port is not a copy: `server-prisma/` adds the authentication layer (JWT access +
+> refresh tokens, Passport local/JWT strategies, `RolesGuard`, `@HasRoles`, `@CurrentUser`),
+> the `/register`, `/profile` and `/users/:id` endpoints, bcrypt password hashing, and the
+> SendGrid welcome email — so it exposes the same 13 endpoints as `server/`, verified by
+> diffing the two generated OpenAPI documents. Here, `UserService` existed but no controller
+> ever called it.
+>
+> This repo is kept read-only for its commit history and closed pull requests.
+
+A NestJS REST API demonstrating CRUD operations with **NestJS 12**, **Prisma 7**, and **PostgreSQL**.
 
 ## Tech Stack
 
@@ -12,11 +26,13 @@ A NestJS REST API demonstrating CRUD operations with **NestJS 11**, **Prisma 6**
 ## Features
 
 - RESTful API for blog posts and comments
-- User registration and lookup
+- User seeding for local development (note: `UserService` had registration and lookup methods
+  but no controller ever injected it, so those were not reachable over HTTP here — the
+  `server-prisma/` variant adds the endpoints)
 - Search posts by keyword (case-insensitive)
 - Pagination support
 - Swagger API documentation at `/api`
-- Input validation with `class-validator`
+- Input validation with `zod` standard schemas (`StandardSchemaValidationPipe`)
 - Rate limiting
 - Helmet security headers
 - Compression middleware
